@@ -42,15 +42,8 @@ Chip-level SystemVerilog RTL for **Revital-X-SoC**, targeting **TSMC 28nm** (`TP
 
 - **Tool & Goal:** Synopsys `SpyGlass_vU-2023.03-SP2` — `GuideWare/2023.03/block/rtl_handoff` (`lint/lint_rtl`)
 - **Top Module:** `iopads`
-- **Result:** **0 Fatals, 0 Errors** (100 benign/waivable warnings, 15 info notices)
+- **Result:** **0 Fatals, 0 Errors** (100 waivable warnings, 15 info notices)
 
-### RTL Fixes Applied During Lint
-- **`spi_master_apb_if.sv` & `apb_uart_sv.sv`:** Added combinational defaults (`PRDATA = 32'h0`, `fifo_tx_data = 8'h0`) to eliminate inferred latches.
-- **`Pipelined_M.sv`:** Widened CLA carry wires (`cx`, `cy`) from 1-bit scalars to `[3:0]` to resolve multi-driven net errors (`W415`).
-- **`soc_top_axi_lite_apb.sv`:** Added `gpio_padcfg_raw` bit-slicing (`[4*i]`) and `gpio_in_sync` wiring to resolve port width/connection mismatches (`W110`, `W287b`).
-- **`instr_ram.sv` & `data_ram.sv`:** Aligned TSMC 28nm ROM/SRAM `A` and `AM` port widths (`10'b0` / `13'b0`).
-- **`CoreRV.sv`:** Removed trailing comma in the `Stage1` parameter assignment list (`STX_VE_274`).
-- **`iopads.sv`:** Verified `_V_G` (TOP/BOTTOM) and `_H_G` (LEFT/RIGHT) pad cell orientation against the TSMC 28nm LEF.
 
 ### Integration & Reset Note
 `CoreRV` uses synchronous reset while the AXI4-Lite/APB4 interconnect and peripherals use asynchronous active-low reset from the shared `rst_n_i` pad. Keep `clk` running for multiple cycles while `rst_n_i` is asserted, and synchronize reset deassertion to `clk`.
