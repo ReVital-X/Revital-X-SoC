@@ -282,8 +282,8 @@ Stage1 #(
 
     .csr_mie_o(csr_mie),
     .csr_mstatus_mie_o(csr_mstatus_mie),
-    .csr_mtvec_o( ),
-    .csr_mepc_o( )
+    .csr_mtvec_o(),
+    .csr_mepc_o()
 );
 
 
