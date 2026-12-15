@@ -1,0 +1,25 @@
+Command: /home/user1/Darshan_Verification/Tanuja/core_test_with_tsmc_mem/rtl/./simv -cm line+cond+fsm+tgl+branch+assert +ntb_random_seed=1001 -l stall_controller_tb_sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 15 10:59 2026
+============================================================
+  STARTING STALL_CONTROLLER (HAZARD UNIT) VERIFICATION
+============================================================
+============================================================
+  STALL_CONTROLLER TESTBENCH SUMMARY
+  Total Checks : 1027
+  Passed       : 1027
+  Failed       : 0
+  Coverage     : 100.00%
+============================================================
+STATUS: PASS
+$finish called from file "stall_controller_tb.sv", line 403.
+$finish at simulation time             10280000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10280000 ps
+CPU Time:      0.130 seconds;       Data structure size:   0.0Mb
+Tue Dec 15 10:59:30 2026
