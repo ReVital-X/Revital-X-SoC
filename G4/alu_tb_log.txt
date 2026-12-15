@@ -1,0 +1,25 @@
+Command: /home/user1/Darshan_Verification/Tanuja/core_test_with_tsmc_mem/rtl/./simv -cm line+cond+fsm+tgl+branch+assert +ntb_random_seed=1001 -l alu_tb_sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 15 10:20 2026
+=========================================
+ STARTING ALU UNIT VERIFICATION
+=========================================
+=========================================
+ ALU VERIFICATION COMPLETE
+ Total Checks   : 2624
+ Passed         : 2624
+ Failed         : 0
+ Coverage (%)   : 100.00%
+=========================================
+>>> TEST PASSED <<<
+$finish called from file "alu_tb.sv", line 300.
+$finish at simulation time             26240000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 26240000 ps
+CPU Time:      0.150 seconds;       Data structure size:   0.0Mb
+Tue Dec 15 10:20:42 2026
