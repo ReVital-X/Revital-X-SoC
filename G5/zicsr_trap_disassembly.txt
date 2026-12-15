@@ -1,0 +1,156 @@
+# CoreRV G5.3 Disassembly - Privileged Zicsr + CSR Forwarding + Trap Handler + MRET
+
+# Base Address: 0x80000000 | Words: 70 (280 bytes)
+
+# PC          Encoding  Instruction
+
+# ------------------------------------------------------------------------
+
+0x80000000:  800000b7  lui    x1, 0x80000
+
+0x80000004:  10008093  addi   x1, x1, 0x100   # 0x80000100 (Direct mode)
+
+0x80000008:  30509173  csrrw  x2, mtvec, x1   # write mtvec
+
+0x8000000c:  305021f3  csrrs  x3, mtvec, x0   # read back mtvec (CSR RAW fwd)
+
+0x80000010:  12345237  lui    x4, 0x12345
+
+0x80000014:  67820213  addi   x4, x4, 0x678   # 0x12345678
+
+0x80000018:  0ff00293  addi   x5, x0, 0x0FF
+
+0x8000001c:  00f00313  addi   x6, x0, 0x00F
+
+0x80000020:  340213f3  csrrw  x7, mscratch, x4   # mscratch = 0x12345678
+
+0x80000024:  3402a473  csrrs  x8, mscratch, x5   # back-to-back RAW -> 0x123456FF
+
+0x80000028:  340334f3  csrrc  x9, mscratch, x6   # back-to-back RAW -> 0x123456F0
+
+0x8000002c:  340ad573  csrrwi x10, mscratch, 21  # mscratch = 0x15
+
+0x80000030:  340565f3  csrrsi x11, mscratch, 10  # mscratch = 0x1F
+
+0x80000034:  3402f673  csrrci x12, mscratch, 5   # mscratch = 0x1A
+
+0x80000038:  340026f3  csrrs  x13, mscratch, x0  # final readback = 0x1A
+
+0x8000003c:  80000737  lui    x14, 0x80000
+
+0x80000040:  08070713  addi   x14, x14, 0x080 # 0x80000080 (4-byte aligned)
+
+0x80000044:  341717f3  csrrw  x15, mepc, x14
+
+0x80000048:  34102873  csrrs  x16, mepc, x0   # readback 0x80000080
+
+0x8000004c:  7ff00893  addi   x17, x0, 0x7FF
+
+0x80000050:  08988893  addi   x17, x17, 0x89  # 0x00000888 (MEIE|MTIE|MSIE)
+
+0x80000054:  30489073  csrrw  x0, mie, x17    # enable M-mode interrupts
+
+0x80000058:  30046073  csrrsi x0, mstatus, 8  # set MSTATUS.MIE = 1
+
+0x8000005c:  01000913  addi   x18, x0, 16     # loop counter
+
+0x80000060:  00000993  addi   x19, x0, 0      # accumulator
+
+
+
+<wait_loop>:
+
+0x80000064:  00198993  addi   x19, x19, 1
+
+0x80000068:  fff90913  addi   x18, x18, -1
+
+0x8000006c:  fe091ce3  bne    x18, x0, -8     # loop back to wait_loop
+
+0x80000070:  c5a00fb7  lui    x31, 0xC5A00    # Zicsr/Trap PASS marker
+
+0x80000074:  001fef93  ori    x31, x31, 0x001
+
+0x80000078:  0000006f  j      .               # Halt loop
+
+0x8000007c:  00000013  nop (pad)
+
+0x80000080:  00000013  nop (pad)
+
+0x80000084:  00000013  nop (pad)
+
+0x80000088:  00000013  nop (pad)
+
+0x8000008c:  00000013  nop (pad)
+
+0x80000090:  00000013  nop (pad)
+
+0x80000094:  00000013  nop (pad)
+
+0x80000098:  00000013  nop (pad)
+
+0x8000009c:  00000013  nop (pad)
+
+0x800000a0:  00000013  nop (pad)
+
+0x800000a4:  00000013  nop (pad)
+
+0x800000a8:  00000013  nop (pad)
+
+0x800000ac:  00000013  nop (pad)
+
+0x800000b0:  00000013  nop (pad)
+
+0x800000b4:  00000013  nop (pad)
+
+0x800000b8:  00000013  nop (pad)
+
+0x800000bc:  00000013  nop (pad)
+
+0x800000c0:  00000013  nop (pad)
+
+0x800000c4:  00000013  nop (pad)
+
+0x800000c8:  00000013  nop (pad)
+
+0x800000cc:  00000013  nop (pad)
+
+0x800000d0:  00000013  nop (pad)
+
+0x800000d4:  00000013  nop (pad)
+
+0x800000d8:  00000013  nop (pad)
+
+0x800000dc:  00000013  nop (pad)
+
+0x800000e0:  00000013  nop (pad)
+
+0x800000e4:  00000013  nop (pad)
+
+0x800000e8:  00000013  nop (pad)
+
+0x800000ec:  00000013  nop (pad)
+
+0x800000f0:  00000013  nop (pad)
+
+0x800000f4:  00000013  nop (pad)
+
+0x800000f8:  00000013  nop (pad)
+
+0x800000fc:  00000013  nop (pad)
+
+
+
+<trap_handler>:
+
+0x80000100:  34202df3  csrrs  x27, mcause, x0 # capture mcause
+
+0x80000104:  34102e73  csrrs  x28, mepc, x0   # capture mepc
+
+0x80000108:  cafe0eb7  lui    x29, 0xCAFE0    # IRQ handler visited flag
+
+0x8000010c:  001eee93  ori    x29, x29, 0x001
+
+0x80000110:  340e9073  csrrw  x0, mscratch, x29
+
+0x80000114:  30200073  mret                   # return to mepc
+
