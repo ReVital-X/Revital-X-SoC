@@ -1,4 +1,4 @@
-Command: /home/user1/Darshan_Verification/Tanuja/core_test_with_tsmc_mem/rtl/./simv -cm line+cond+fsm+tgl+branch+assert +ntb_random_seed=1001 -l alu_tb_sim.log
+Command: /home/user1/Darshan_Verification/Tanuja/core_test_with_tsmc_mem/rtl/./simv -cm line+cond+fsm+tgl+branch+assert +ntb_random_seed=1001 -l multiplier_tb_sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
 Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 15 10:34 2026
