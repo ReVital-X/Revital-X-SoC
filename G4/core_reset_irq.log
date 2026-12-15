@@ -1,0 +1,61 @@
+Command: /home/user1/Darshan_Verification/Tanuja/core_test_with_tsmc_mem/rtl/./simv_irq -no_save -cm line+cond+fsm+tgl+branch+assert -l core_reset_irq.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 15 12:50 2026
+
+Warning-[STASKW_CO1] Cannot open file
+  The file 'TS3N28HPCPA1024X32M8FBS.rom.v' could not be opened. No such file 
+  or directory.
+  Please ensure that the file exists with proper permissions.
+
+
+Warning-[STASKW_RMCOF] Cannot open file
+ts3n28hpcpa1024x32m8fbs_130a_tt1v25c.v, 620
+  Cannot open file 'TS3N28HPCPA1024X32M8FBS.rom.v' passed as argument to 
+  $readmem.
+  Please verify that the first argument to $readmem is a file that exists with
+  proper permissions.
+
+============================================================
+  4.12: CORERV RESET & INTERRUPT ENTRY VERIFICATION
+============================================================
+	Warning core_reset_irq_tb.dut.s1.instr_mem.ram3 : input CEB/CEBM unknown/high-Z at simulation time 5.0
+
+[CYC 00] PC=00000000 boot=1 en1=1 a1=0 r1=00000013 rdata_a=00000013
+[CYC 01] PC=00000004 boot=1 en1=1 a1=1 r1=4000006f rdata_a=4000006f
+[CYC 02] PC=00000008 boot=1 en1=1 a1=2 r1=00000013 rdata_a=00000013
+[CYC 03] PC=0000000c boot=1 en1=1 a1=3 r1=00000013 rdata_a=00000013
+[CYC 04] PC=00000400 boot=0 en1=0 a1=0 r1=00000013 rdata_a=00000013
+[CYC 05] PC=00000404 boot=0 en1=0 a1=0 r1=00000013 rdata_a=50000413
+[CYC 06] PC=00000408 boot=0 en1=0 a1=0 r1=00000013 rdata_a=30541073
+[CYC 07] PC=0000040c boot=0 en1=0 a1=0 r1=00000013 rdata_a=fff00493
+[CYC 08] PC=00000410 boot=0 en1=0 a1=0 r1=00000013 rdata_a=30449073
+[CYC 09] PC=00000414 boot=0 en1=0 a1=0 r1=00000013 rdata_a=30046073
+[CYC 10] PC=00000418 boot=0 en1=0 a1=0 r1=00000013 rdata_a=00100093
+[CYC 11] PC=0000041c boot=0 en1=0 a1=0 r1=00000013 rdata_a=00200113
+[PASS] Reset PC == BOOT_ADDR              : 0x00000000
+[PASS] IRQ Acknowledge Pulsed             : 0x00000001
+[PASS] PC Jumped to mtvec (0x500)         : 0x00000001
+[PASS] ISR Marker (x20 == 0xAA)           : 0x000000aa
+[PASS] mcause Interrupt MSB == 1          : 0x00000001
+[PASS] mepc Clean Boundary Save (x22)     : 0x00000420
+[PASS] Stream x1 == 1                     : 0x00000001
+[PASS] Stream x2 == 2                     : 0x00000002
+[PASS] Stream x3 == 3                     : 0x00000003
+[PASS] Stream x4 == 4                     : 0x00000004
+[PASS] Stream x5 == 5                     : 0x00000005
+[PASS] Post-MRET Marker (x21==0x55)       : 0x00000055
+============================================================
+  4.12 SUMMARY : Passed = 12 | Failed = 0 | irq_id = 11
+============================================================
+STATUS: PASS
+$finish called from file "core_reset_irq_tb.sv", line 221.
+$finish at simulation time 775.00 ns
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 775000 ps
+CPU Time:      0.180 seconds;       Data structure size:   0.5Mb
+Tue Dec 15 12:50:04 2026
