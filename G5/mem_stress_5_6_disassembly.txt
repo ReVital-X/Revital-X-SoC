@@ -1,0 +1,76 @@
+# CoreRV G5.6 Disassembly - External Memory Latency Randomization & Flush Stress
+
+# Base Address: 0x80000000 | Words: 32 (128 bytes)
+
+# PC          Encoding  Instruction
+
+# ------------------------------------------------------------------------
+
+0x80000000:  800202b7  lui  x5, 0x80020     # 0x80020000 (EXTERNAL_ADDR)
+
+0x80000004:  cafe1637  lui  x12, 0xCAFE1
+
+0x80000008:  23460613  addi x12, x12, 0x234 # 0xCAFE1234
+
+0x8000000c:  00100313  addi x6, x0, 1
+
+0x80000010:  00c00393  addi x7, x0, 12
+
+0x80000014:  00c2a023  sw   x12, 0(x5)      # ext store word (stalls on gnt/rvalid)
+
+0x80000018:  0002a683  lw   x13, 0(x5)      # ext load word immediately after store
+
+0x8000001c:  00668733  add  x14, x13, x6    # Load-to-use consumer across ext bus stall
+
+0x80000020:  00c28223  sb   x12, 4(x5)      # ext byte store offset 0
+
+0x80000024:  006282a3  sb   x6, 5(x5)       # ext byte store offset 1
+
+0x80000028:  00c29323  sh   x12, 6(x5)      # ext halfword store offset 2
+
+0x8000002c:  00428783  lb   x15, 4(x5)      # ext signed byte load
+
+0x80000030:  0042c803  lbu  x16, 4(x5)      # ext unsigned byte load
+
+0x80000034:  00629883  lh   x17, 6(x5)      # ext signed halfword load
+
+0x80000038:  0062d903  lhu  x18, 6(x5)      # ext unsigned halfword load
+
+0x8000003c:  00e2a423  sw   x14, 8(x5)      # ext store before branch
+
+0x80000040:  00630663  beq  x6, x6, +12     # TAKEN -> flush shadow during/after ext stall
+
+0x80000044:  0002a423  sw   x0, 8(x5)       # shadow1 ext store (MUST be squashed!)
+
+0x80000048:  06300c93  addi x25, x0, 99     # shadow2 (MUST be squashed!)
+
+0x8000004c:  0082a983  lw   x19, 8(x5)      # verify squashed store did not corrupt 8(x5)
+
+0x80000050:  00428a03  lb   x20, 4(x5)      # ext lb
+
+0x80000054:  02738ab3  mul  x21, x7, x7     # multi-cycle MUL right after ext load
+
+0x80000058:  015a0b33  add  x22, x20, x21   # combine both
+
+0x8000005c:  00800b93  addi x23, x0, 8      # loop count
+
+
+
+<stress_loop>:
+
+0x80000060:  0172a623  sw   x23, 12(x5)
+
+0x80000064:  00c2ac03  lw   x24, 12(x5)
+
+0x80000068:  018b0b33  add  x22, x22, x24
+
+0x8000006c:  fffb8b93  addi x23, x23, -1
+
+0x80000070:  fe0b98e3  bne  x23, x0, -16    # loop back to stress_loop
+
+0x80000074:  56000fb7  lui  x31, 0x56000    # G5.6 PASS signature
+
+0x80000078:  560fef93  ori  x31, x31, 0x560
+
+0x8000007c:  0000006f  j    .               # Clean halt
+
