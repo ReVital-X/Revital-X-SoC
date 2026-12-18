@@ -429,20 +429,22 @@ always_comb begin
             2'b00: wdata_mem = rs2_value_S23; //word
             2'b01: begin // half-word
                 unique case (exec_result[1:0])
-                2'b00: wdata_mem = {16'b0, rs2_value_S23[15:0]}; // lower half-word
-                2'b01: wdata_mem = {8'b0, rs2_value_S23[15:0], 8'b0}; //
-                2'b10: wdata_mem = {rs2_value_S23[15:0], 16'b0}; // upper half-word
-                2'b11: wdata_mem = {rs2_value_S23[31:24], 16'b0, rs2_value_S23[7:0]}; //
-                default: wdata_mem = {16'b0, rs2_value_S23[15:0]};
+                // Half-word (SH): always use rs2_value_S23[15:0]
+		2'b00: wdata_mem = {16'b0, rs2_value_S23[15:0]};
+		2'b01: wdata_mem = {8'b0,  rs2_value_S23[15:0], 8'b0};
+		2'b10: wdata_mem = {rs2_value_S23[15:0], 16'b0};
+		2'b11: wdata_mem = {rs2_value_S23[7:0], 16'b0, rs2_value_S23[15:8]};
+		default: wdata_mem = {16'b0, rs2_value_S23[15:0]};
                 endcase
             end
             2'b10: begin // byte
                 unique case (exec_result[1:0])
-                2'b00: wdata_mem = {24'b0, rs2_value_S23[7:0]}; // byte 0 (lowest)
-                2'b01: wdata_mem = {16'b0, rs2_value_S23[7:0], 8'b0}; // byte 1
-                2'b10: wdata_mem = {8'b0, rs2_value_S23[7:0], 16'b0}; // byte 2
-                2'b11: wdata_mem = {rs2_value_S23[7:0], 24'b0}; // byte 3
-                default: wdata_mem = {24'b0, rs2_value_S23[7:0]};
+                // Byte (SB): always use rs2_value_S23[7:0]
+		2'b00: wdata_mem = {24'b0, rs2_value_S23[7:0]};
+		2'b01: wdata_mem = {16'b0, rs2_value_S23[7:0], 8'b0};
+		2'b10: wdata_mem = {8'b0,  rs2_value_S23[7:0], 16'b0};
+		2'b11: wdata_mem = {rs2_value_S23[7:0], 24'b0};
+		default: wdata_mem = {24'b0, rs2_value_S23[7:0]};
                 endcase
             end
             default: wdata_mem = rs2_value_S23;
@@ -480,20 +482,22 @@ always_comb begin
             2'b00: dram_wdata_i = rs2_value_S23; //word
             2'b01: begin // half-word
                 unique case (exec_result[1:0])
-                2'b00: dram_wdata_i = {16'b0, rs2_value_S23[15:0]}; // lower half-word
-                2'b01: dram_wdata_i = {8'b0, rs2_value_S23[15:0], 8'b0}; //
-                2'b10: dram_wdata_i = {rs2_value_S23[15:0], 16'b0}; // upper half-word
-                2'b11: dram_wdata_i = {rs2_value_S23[31:24], 16'b0, rs2_value_S23[7:0]}; //
-                default: dram_wdata_i = {16'b0, rs2_value_S23[15:0]};
+                // Half-word (SH): always use rs2_value_S23[15:0]
+		2'b00: dram_wdata_i = {16'b0, rs2_value_S23[15:0]};
+		2'b01: dram_wdata_i = {8'b0,  rs2_value_S23[15:0], 8'b0};
+		2'b10: dram_wdata_i = {rs2_value_S23[15:0], 16'b0};
+		2'b11: dram_wdata_i = {rs2_value_S23[7:0], 16'b0, rs2_value_S23[15:8]};
+		default: dram_wdata_i = {16'b0, rs2_value_S23[15:0]};
                 endcase
             end
             2'b10: begin // byte
                 unique case (exec_result[1:0])
-                2'b00: dram_wdata_i = {24'b0, rs2_value_S23[7:0]}; // byte 0 (lowest)
-                2'b01: dram_wdata_i = {16'b0, rs2_value_S23[7:0], 8'b0}; // byte 1
-                2'b10: dram_wdata_i = {8'b0, rs2_value_S23[7:0], 16'b0}; // byte 2
-                2'b11: dram_wdata_i = {rs2_value_S23[7:0], 24'b0}; // byte 3
-                default: dram_wdata_i = {24'b0, rs2_value_S23[7:0]};
+                // Byte (SB): always use rs2_value_S23[7:0]
+		2'b00: dram_wdata_i = {24'b0, rs2_value_S23[7:0]};
+		2'b01: dram_wdata_i = {16'b0, rs2_value_S23[7:0], 8'b0};
+		2'b10: dram_wdata_i = {8'b0,  rs2_value_S23[7:0], 16'b0};
+		2'b11: dram_wdata_i = {rs2_value_S23[7:0], 24'b0};
+		default: dram_wdata_i = {24'b0, rs2_value_S23[7:0]};
                 endcase
             end
             default: dram_wdata_i = rs2_value_S23;
