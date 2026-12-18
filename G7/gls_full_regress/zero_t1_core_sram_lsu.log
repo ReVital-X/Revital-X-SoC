@@ -1,0 +1,25 @@
+Command: /home/user1/Darshan_Verification/Tanuja/SoC_GLS/./simv_gls_full_zero -no_save +vcs+initreg+0 +BOOT_HEX=verif/gls_full/hex/t1_core_sram_lsu_boot.hex +IMEM_HEX=verif/gls_full/hex/t1_core_sram_lsu_imem.hex +EXP_SIG=CAFE0001 -l logs/gls_full/zero_t1_core_sram_lsu.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 14 12:35 2026
+
+Warning-[STASKW_CO1] Cannot open file
+  The file 'TS3N28HPCPA1024X32M8FBS.rom.v' could not be opened. No such file 
+  or directory.
+  Please ensure that the file exists with proper permissions.
+
+
+Warning-[STASKW_RMCOF] Cannot open file
+verif/gls/models/ts3n28hpcpa1024x32m8fbs.v, 620
+  Cannot open file 'TS3N28HPCPA1024X32M8FBS.rom.v' passed as argument to 
+  $readmem.
+  Please verify that the first argument to $readmem is a file that exists with
+  proper permissions.
+
+=== FULL GLS TEST PASSED (sig=0xcafe0001) ===
+$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 164.
+$finish at simulation time 1815.00 ns
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1815000 ps
+CPU Time:      0.240 seconds;       Data structure size:   2.4Mb
+Mon Dec 14 12:35:39 2026

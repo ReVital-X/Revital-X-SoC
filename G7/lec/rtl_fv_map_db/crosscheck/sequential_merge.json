@@ -1,0 +1,141 @@
+{
+ "filetype": "conformal-table",
+ "data": [
+  {
+   "Object": "/i_i2c/byte_controller/core_cmd_reg[0]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/i_i2c/byte_controller/c_state_reg[0]",
+   "LEC representative": "/i_i2c/byte_controller/c_state_reg[0]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/i_i2c/byte_controller/core_cmd_reg[1]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/i_i2c/byte_controller/c_state_reg[4]",
+   "LEC representative": "/i_i2c/byte_controller/c_state_reg[4]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/i_i2c/byte_controller/bit_controller/sda_chk_reg",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/i_i2c/byte_controller/bit_controller/c_state_reg[16]",
+   "LEC representative": "/i_i2c/byte_controller/bit_controller/c_state_reg[16]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[rs2][1]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][1]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][1]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[ctrl][19]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[ctrl][18]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[ctrl][18]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[rs2][0]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][0]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][0]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[ctrl][8]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[ctrl][16]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[ctrl][16]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[rs2][2]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][2]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][2]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[rs2][3]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][3]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][3]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/core_i/s1_buf_reg[rs2][4]",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][4]",
+   "LEC representative": "/corerv_i/core_i/s1_buf_reg[csr_addr][4]",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/corerv_i/i_obi_to_axi_lite/w_done_q_reg",
+   "Type": "DFF",
+   "Design": "G",
+   "User Setup representative": "/corerv_i/i_obi_to_axi_lite/aw_done_q_reg",
+   "LEC representative": "/corerv_i/i_obi_to_axi_lite/aw_done_q_reg",
+   "User Setup phase": "+",
+   "LEC phase": "+",
+   "highlite": 0
+  }
+ ],
+ "cols": [
+  {
+   "key": "Object"
+  },
+  {
+   "key": "Type"
+  },
+  {
+   "key": "Design"
+  },
+  {
+   "key": "User Setup representative"
+  },
+  {
+   "key": "LEC representative"
+  },
+  {
+   "key": "User Setup phase"
+  },
+  {
+   "key": "LEC phase"
+  }
+ ],
+ "sort": [
+  "-highlite"
+ ]
+}
