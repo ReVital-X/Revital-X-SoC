@@ -2,7 +2,7 @@ module soc_top_axi_lite_apb
   import addr_map_pkg::*;
 (
   input  logic clk,
-  input  logic rst,                       // ACTIVE-HIGH
+  input  logic rst_n,                     // ACTIVE-LOW (2-FF synchronized in iopads)
 
   // GPIO (32 in the core, 16 have pads)
   input  logic [31:0] gpio_in_i,
@@ -39,7 +39,7 @@ module soc_top_axi_lite_apb
 
   corerv_axi_lite_top corerv_i (
     .clk(clk),
-    .rst(rst),
+    .rst(~rst_n),                         // CoreRV takes active-high reset
     .irq_valid_i(irq_valid),
     .irq_ack_o(),
     .irq_id_o(),
@@ -72,7 +72,7 @@ module soc_top_axi_lite_apb
   )
   i_axi_lite_to_apb (
     .clk_i(clk),
-    .rst_ni(~rst),
+    .rst_ni(rst_n),
     .slv(core_lite_bus),
     .paddr_o(paddr),
     .pprot_o(pprot),
@@ -91,14 +91,14 @@ module soc_top_axi_lite_apb
   logic [3:0] timer_irq;
   logic [1:0] spi_events;
 
-  // CHANGE 1: Added 128-bit net to match apb_gpio's 128-bit gpio_padcfg port (fixes SpyGlass W110)
+ 
   logic [127:0] gpio_padcfg_raw;
-  // CHANGE 2: Added 32-bit net for gpio_in_sync so the output port is not left open (fixes SpyGlass W287b)
+ 
   logic [31:0]  gpio_in_sync;
 
   apb_gpio i_gpio (
     .HCLK(clk),
-    .HRESETn(~rst),
+    .HRESETn(rst_n),
     .PADDR(paddr[11:0]),
     .PWDATA(pwdata),
     .PWRITE(pwrite),
@@ -108,14 +108,14 @@ module soc_top_axi_lite_apb
     .PREADY(pready[0]),
     .PSLVERR(pslverr[0]),
     .gpio_in(gpio_in_i),
-    .gpio_in_sync(gpio_in_sync),     // CHANGE 2: Connected to internal net instead of open ()
+    .gpio_in_sync(gpio_in_sync),
     .gpio_out(gpio_out_o),
     .gpio_dir(gpio_dir_o),
-    .gpio_padcfg(gpio_padcfg_raw),   // CHANGE 1: Connected full 128-bit bus (4 bits per GPIO)
+    .gpio_padcfg(gpio_padcfg_raw),   
     .interrupt(gpio_irq)
   );
 
-  // CHANGE 3: Extract 1 pull-enable bit (LSB of each 4-bit slice) for each of the 32 GPIOs.
+  // Extract 1 pull-enable bit (LSB of each 4-bit slice) for each of the 32 GPIOs.
   // Upper 3 bits per GPIO (4*i+1 .. 4*i+3) are left unread for TSMC fixed-drive pads.
   genvar i;
   generate
@@ -126,7 +126,7 @@ module soc_top_axi_lite_apb
 
   apb_timer i_timer (
     .HCLK(clk),
-    .HRESETn(~rst),
+    .HRESETn(rst_n),
     .PADDR(paddr[11:0]),
     .PWDATA(pwdata),
     .PWRITE(pwrite),
@@ -153,7 +153,7 @@ module soc_top_axi_lite_apb
 
   apb_spi_master i_spi (
     .HCLK       (clk),
-    .HRESETn    (~rst),
+    .HRESETn    (rst_n),
 
     // APB interface
     .PADDR      (paddr[11:0]),
@@ -200,7 +200,7 @@ module soc_top_axi_lite_apb
 
   apb_i2c i_i2c (
     .HCLK(clk),
-    .HRESETn(~rst),
+    .HRESETn(rst_n),
     .PADDR(paddr[11:0]),
     .PWDATA(pwdata),
     .PWRITE(pwrite),
@@ -220,7 +220,7 @@ module soc_top_axi_lite_apb
 
   apb_uart_sv i_uart (
     .CLK(clk),
-    .RSTN(~rst),
+    .RSTN(rst_n),
     .PADDR(paddr[11:0]),
     .PWDATA(pwdata),
     .PWRITE(pwrite),
@@ -238,7 +238,7 @@ module soc_top_axi_lite_apb
 
   apb_interrupt i_interrupt (
     .HCLK     (clk),
-    .HRESETn  (~rst),
+    .HRESETn  (rst_n),
     .PADDR    (paddr[11:0]),
     .PWDATA   (pwdata),
     .PWRITE   (pwrite),

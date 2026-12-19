@@ -66,7 +66,7 @@ module LSU_RVX (
   // -------------------------------
   // Control latch
   // -------------------------------
-  always_ff @(posedge clk) begin
+  always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
       addr_q      <= 0;
       wdata_q     <= 0;
@@ -114,7 +114,7 @@ module LSU_RVX (
     endcase
   end
 
-  always_ff @(posedge clk) begin
+  always_ff @(posedge clk or posedge rst) begin
     if (rst)
       state <= IDLE;
     else
@@ -207,10 +207,13 @@ module LSU_RVX (
   // -------------------------------
   // Load data capture
   // -------------------------------
-  always_ff @(posedge clk) begin
-    if (state == WAIT_RVALID1 && data_rvalid_i)
+    always_ff @(posedge clk or posedge rst) begin
+    if (rst)
+      rdata_low_q <= 32'b0;
+    else if (state == WAIT_RVALID1 && data_rvalid_i)
       rdata_low_q <= data_rdata_i;
   end
+
 
   // -------------------------------
   // Load stitching

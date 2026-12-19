@@ -9,7 +9,7 @@ module Memory_Ctrl #(
 );
 logic boot_mode_q;
 
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
         boot_mode_q <= 1'b1; // Start in boot mode
     end else if (Mem_Ctrl_PC >= INSTR_ADDR) begin

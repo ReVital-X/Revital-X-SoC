@@ -45,7 +45,7 @@ module stall_controller (
     // for one cycle so the completed result and its controls advance together.
     assign mul_start = mul_req && !M_busy && !M_over && !lsu_busy && !rst;
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or posedge rst) begin
         if (rst)
             M_busy <= 1'b0;
         else if (M_over)

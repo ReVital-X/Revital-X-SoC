@@ -52,7 +52,7 @@ localparam logic [31:0] IRQ_MASK = 32'hFFFF_0888;
 localparam int MSTATUS_MIE  = 3;
 localparam int MSTATUS_MPIE = 7;  
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             mstatus <= 32'd0;
             mie <= 32'd0;

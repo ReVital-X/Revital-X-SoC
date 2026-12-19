@@ -290,7 +290,7 @@ Stage1 #(
 // The instruction RAM has a registered output. After a branch or jump,
 // outstanding wrong-path read arrives one cycle after the redirect, so keep
 // the Stage 1/2 buffer invalid for that additional cycle.
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
         redirect_flush_d  <= 1'b0;
         redirect_flush_dd <= 1'b0;
@@ -303,8 +303,22 @@ always_ff @(posedge clk) begin
     end
 end
 
-always_ff @(posedge clk) begin
-    if (rst || redirect_flush || redirect_flush_d) begin
+    always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin
+        s1_buf.PC <= 32'b0;
+        s1_buf.rs1_value <= 32'b0;
+        s1_buf.rs2_value <= 32'b0;
+        s1_buf.rs1 <= 5'b0;
+        s1_buf.rs2 <= 5'b0;
+        s1_buf.imm <= 32'b0;
+        s1_buf.ctrl <= 20'b0;
+        s1_buf.rd_s12 <= 5'b0;
+        s1_buf.rdata_mem <= 32'b0;
+        s1_buf.func3_csr <= 3'b0;
+        s1_buf.csr_rdata <= 32'b0;
+        s1_buf.csr_addr <= 12'b0;
+    end
+    else if (redirect_flush || redirect_flush_d) begin
         s1_buf.PC <= 32'b0;
         s1_buf.rs1_value <= 32'b0;
         s1_buf.rs2_value <= 32'b0;
@@ -420,6 +434,7 @@ always_comb begin
     lsu_req_i = 0;
     adder_result_ex_i = 0;
 
+   
     if(exec_result >= INSTR_ADDR && exec_result < DATA_ADDR)  begin
         // Handle instruction memory access
         mem_select = 2'b01;
@@ -599,6 +614,7 @@ data_ram #(
     .NUM_WORDS(DATA_WORDS)
 ) dram(
     .clk(clk),
+    .rst(rst),
     .en_i(dram_en_i),
     .addr_i(dram_addr_i),
     .wdata_i(dram_wdata_i),
@@ -609,7 +625,7 @@ data_ram #(
 );
 logic [1:0] mem_select_wb;
 // EXE-MEM stage buffer
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
         final_result_wb <= 32'd0;
         pc_wb         <= 32'd0;
@@ -654,7 +670,7 @@ assign lsu_load_wait_wb = (mem_select_wb == 2'b10) &&
 
 assign lsu_req_pulse = lsu_req_i && !lsu_req_issued;
 
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst)
         lsu_req_issued <= 1'b0;
     else if (lsu_rdata_valid_o)
@@ -674,7 +690,7 @@ always_comb begin
     endcase
 end
 //MEM-WB stage buffer
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
         final_result_buf <= 32'd0;
         pc_buf         <= 32'd0;

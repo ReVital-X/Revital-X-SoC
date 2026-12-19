@@ -7,7 +7,7 @@ module data_ram
   )(
     // Clock and Reset
     input  logic                    clk,
-
+    input  logic                    rst,
     input  logic                    en_i,
     input  logic [ADDR_WIDTH-1:0]   addr_i,
     input  logic [DATA_WIDTH-1:0]   wdata_i,
@@ -30,7 +30,7 @@ logic [31:0] BWEB_i;
 TS1N28HPCPHVTB8192X32M4SWBASO ram2(
             .SLP(0),
             .SD(0),
-            .CLK(clk), .CEB(!en_i), .WEB(!we_i),
+            .CLK(clk), .CEB(!en_i || rst), .WEB(!we_i || rst),
             .CEBM(1), .WEBM(1),
             .AWT(0),
             .A(addr_i), .D(wdata_i),
@@ -40,9 +40,14 @@ TS1N28HPCPHVTB8192X32M4SWBASO ram2(
             .BIST(0),
             .Q(rdata_o1));
 
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin 
+    be_i_reg <= '0;
+    sign_ext_i_reg <= 1'b0;
+end else begin
     be_i_reg <= be_i;
     sign_ext_i_reg <= sign_ext_i;
+end
 end
 // load access for lb/lh/lw with sign/zero extension
 always_comb begin

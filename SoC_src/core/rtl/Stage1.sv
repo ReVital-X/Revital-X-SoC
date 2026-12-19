@@ -89,7 +89,7 @@ pc_mux mux1 (
     .mtvec(csr_mtvec_o),
     .mepc(csr_mepc_o)
 );
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
         PC       <= BOOT_ADDR;
         instr_PC_reg <= BOOT_ADDR;
@@ -121,6 +121,7 @@ instr_ram #(
     //.INSTR_INIT_FILE(INSTR_INIT_FILE)
 )instr_mem(
     .clk(clk),
+    .rst(rst),
     .en_a_i(!pc_stall),
     .addr_boot_a_i(boot_fetch_addr),
     .addr_instr_a_i(instr_fetch_addr),
@@ -137,8 +138,12 @@ instr_ram #(
     .sign_ext_b_i(sign_ext_mem),
     .boot_mode(boot_mode)
 );
-always_ff @(posedge clk) begin
-    if (rst || redirect_flush || redirect_flush_d) begin
+always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin
+        instr <= 32'b0;
+        instr_PC <= 32'b0;
+    end
+    else if (redirect_flush || redirect_flush_d) begin
         instr <= 32'b0;
         instr_PC <= 32'b0;
     end

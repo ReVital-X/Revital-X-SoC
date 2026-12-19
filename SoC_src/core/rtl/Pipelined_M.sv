@@ -28,7 +28,7 @@ reg signed [63:0] pp_next [0:16];
 M1 multi1(.A(A),.B(B),.pp(pp));
 integer i;
 logic v1,v2,v2_prev;
-always @(posedge clk) begin
+always @(posedge clk or posedge rst) begin
     if (rst) begin
         v1 <= 0;
         v2 <= 0;
@@ -39,7 +39,7 @@ always @(posedge clk) begin
         v2_prev <= v2;
     end
 end
-always @(posedge clk) begin
+always @(posedge clk or posedge rst) begin
     if (rst) begin
         for (i = 0; i < 17; i = i + 1)
             pp_next[i] <= 0;
@@ -59,7 +59,7 @@ reg signed [64:0] c6_next;
 
 M2 multi2(.pp(pp_next),.s6(s6),.c6(c6));
 
-always@(posedge clk) begin
+always@(posedge clk or posedge rst) begin
     if (rst) begin
         s6_next <= 0;
         c6_next <= 0;

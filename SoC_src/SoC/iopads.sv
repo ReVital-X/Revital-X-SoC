@@ -55,6 +55,24 @@ module iopads (
     wire [31:0] core_gpio_padcfg;                      // 1 PE bit per GPIO, from apb_gpio
     assign gpio_padcfg = core_gpio_padcfg[15:0];       // 1 = pull-down enabled (REN=~PE), reset value 1
 
+
+    // ================ 2-FF Reset Synchronizer (G3 3.12 / 3.15) ================
+    // Asynchronous assert (immediate on PAD_rst_n=0), synchronous de-assert on clk_i.
+    logic [1:0] rst_sync_ff;
+    logic       rst_sync_n;
+
+    always_ff @(posedge clk_i or negedge rst_n_i) begin
+        if (!rst_n_i) begin
+            rst_sync_ff <= 2'b00;
+        end else begin
+            rst_sync_ff <= {rst_sync_ff[0], 1'b1};
+        end
+    end
+
+    assign rst_sync_n = rst_sync_ff[1];
+
+
+    
     // =========================== TOP side (V_G) ================================
     PDDW08SDGZ_V_G u_pad_gpio0 (.PAD(PAD_gpio[0]), .I(gpio_o[0]), .OEN(~gpio_oe[0]), .REN(~gpio_padcfg[0]), .C(gpio_i[0]));
     PDDW08SDGZ_V_G u_pad_gpio1 (.PAD(PAD_gpio[1]), .I(gpio_o[1]), .OEN(~gpio_oe[1]), .REN(~gpio_padcfg[1]), .C(gpio_i[1]));
@@ -123,7 +141,7 @@ module iopads (
     // the pad is active-low (rst_n), hence the inversion.
     soc_top_axi_lite_apb u_core (
         .clk             (clk_i),
-        .rst             (~rst_n_i),
+        .rst_n            (rst_sync_n),
         .gpio_in_i       ({16'b0, gpio_i}),
         .gpio_out_o      (core_gpio_out),
         .gpio_dir_o      (core_gpio_dir),

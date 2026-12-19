@@ -9,6 +9,7 @@ module instr_ram
     // Clock and Reset
     input  logic clk,
     input logic boot_mode,
+    input logic rst,
 
     input  logic                   en_a_i,
     input  logic [BOOT_ADDR_WIDTH-1:0]  addr_boot_a_i,
@@ -37,9 +38,14 @@ logic [31:0] wdata_2_i, rdata_2_o;
 logic [3:0] be_2_i;
 logic [3:0] be_b_i_reg;
 logic sign_ext_b_i_reg;
-always_ff @(posedge clk) begin
+always_ff @(posedge clk or posedge rst) begin
+   if (rst) begin
+    be_b_i_reg <= '0;
+    sign_ext_b_i_reg <= 1'b0;
+end else begin
     be_b_i_reg <= be_b_i;
     sign_ext_b_i_reg <= sign_ext_b_i;
+end
 end
 always_comb begin
   en_1_i    = 1'b0;
@@ -124,7 +130,7 @@ end
             .A(addr_1_i), 
             .AM(10'b0),
             .CEBM(1), .BIST(0),
-            .CEB(!en_1_i), .CLK(clk), 
+            .CEB(!en_1_i || rst), .CLK(clk), 
             .SLP(0),
             .RTSEL(2'b00),
             .PTSEL(2'b01),
@@ -153,7 +159,7 @@ end
    TS1N28HPCPHVTB8192X32M4SWBASO ram3(
             .SLP(0),
             .SD(0),
-            .CLK(clk), .CEB(!en_2_i), .WEB(!we_2_i),
+            .CLK(clk), .CEB(!en_2_i || rst), .WEB(!we_2_i || rst),
             .CEBM(1), .WEBM(1),
             .AWT(0),
             .A(addr_2_i), .D(wdata_2_i),
