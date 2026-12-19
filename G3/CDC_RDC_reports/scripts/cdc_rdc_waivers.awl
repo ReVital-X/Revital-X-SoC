@@ -1,0 +1,18 @@
+#===============================================================================
+# SpyGlass CDC/RDC Sign-off Waivers — Revital-X-SoC (iopads)
+#===============================================================================
+
+waive -rule "Ar_resetcross01" \
+      -msg {.*(Reset|Set): 'iopads\.PAD_rst_n'.*Reset: 'NULL'.*} \
+      -regexp \
+      -comment {Single global reset PAD_rst_n -> sync/non-reset flops (Reset: NULL); 0 reset-to-reset crossings; PAD_rst_n held low >= 5 PAD_clk cycles with sync de-assertion via rst_sync_ff[1:0].}
+
+waive -rule "Ac_conv02" \
+      -msg {.*r_gpio_sync0.*gpio_irq.*} \
+      -regexp \
+      -comment {Independent 1-bit GPIO inputs PAD_gpio[15:0] are individually 2-FF synchronized before gpio_irq OR-reduction; Gray encoding is not applicable.}
+
+waive -rule "Reset_sync04" \
+      -msg {.*i_i2c\.byte_controller\.bit_controller\.cSDA.*cSCL.*} \
+      -regexp \
+      -comment {False positive: cSDA/cSCL are I2C bus data synchronizers that async-preset to idle-high 2'b11 on reset, not duplicate reset synchronizers.}

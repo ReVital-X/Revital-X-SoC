@@ -1,0 +1,24 @@
+
+current_design iopads
+
+# 1. Primary system clock
+clock -name "iopads.PAD_clk" -period 10
+
+# 2. Primary active-low asynchronous reset
+reset -name "iopads.PAD_rst_n" -value 0 -async
+
+# 3. Virtual clock for asynchronous external interfaces
+clock -tag VCLK_ASYNC
+
+# 4. Inout reset pad abstraction (satisfies Setup_port01 without disabling reset checks)
+abstract_port -ports "PAD_rst_n" -scope cdc -clock "VCLK_ASYNC"
+
+# 5. Synchronous external input (sampled to SoC's own divided SPI clock)
+input -name "iopads.PAD_spi_io" -clock "iopads.PAD_clk"
+
+# 6. Asynchronous external inputs (verified against internal 2-FF synchronizers)
+input -name "iopads.PAD_uart_rx"  -clock "VCLK_ASYNC"
+input -name "iopads.PAD_i2c_sda"  -clock "VCLK_ASYNC"
+input -name "iopads.PAD_i2c_scl"  -clock "VCLK_ASYNC"
+input -name "iopads.PAD_gpio"     -clock "VCLK_ASYNC"
+
