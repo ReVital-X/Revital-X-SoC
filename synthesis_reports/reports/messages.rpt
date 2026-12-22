@@ -1,0 +1,14 @@
+  =================
+   Message Summary
+  =================
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|    Id     |  Sev   |Count |                                                                      Message Text                                                                        |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| RPT-16    |Info    |    3 |Joules engine is used.                                                                                                                                    |
+| RPT-34    |Info    |    2 |HDL cross referencing is not enabled.                                                                                                                     |
+|           |        |      |Set the 'hdl_track_filename_row_col' root attribute to 'true' before 'elaborate' to enable HDL cross referencing. HDL cross referencing is supported      |
+|           |        |      | until 'syn_generic'.                                                                                                                                     |
+| RPT_CG-12 |Warning |    1 |Potential error generating clock gating report.                                                                                                           |
+|           |        |      |The 'report clock_gating' command depends on the 'lp_insert_clock_gating' attribute.  Set it to 'true' before calling this command.                       |
+| SYNTH-8   |Info    |    1 |Done incrementally optimizing.                                                                                                                            |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
