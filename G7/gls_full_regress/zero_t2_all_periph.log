@@ -1,7 +1,7 @@
 Command: /home/user1/Darshan_Verification/Tanuja/SoC_GLS/./simv_gls_full_zero -no_save +vcs+initreg+0 +BOOT_HEX=verif/gls_full/hex/t2_all_periph_boot.hex +IMEM_HEX=verif/gls_full/hex/t2_all_periph_imem.hex +EXP_SIG=CAFE0002 +CHECK_PERIPHS -l logs/gls_full/zero_t2_all_periph.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 14 12:35 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 23 12:08 2026
 
 Warning-[STASKW_CO1] Cannot open file
   The file 'TS3N28HPCPA1024X32M8FBS.rom.v' could not be opened. No such file 
@@ -16,14 +16,14 @@ verif/gls/models/ts3n28hpcpa1024x32m8fbs.v, 620
   Please verify that the first argument to $readmem is a file that exists with
   proper permissions.
 
-[2655.00 ns] PASS: UART TX decoded 0x55 + stop bit
-[2995.00 ns] PASS: SPI MOSI captured 0xa55a1234
-[7235.00 ns] PASS: I2C START + byte 0xa0 + ACK + STOP verified
-[17255.00 ns] PASS: Timer0/1 IRQs + SPI + I2C + UART pins all verified.
-=== FULL GLS TEST PASSED (sig=0xcafe0002) ===
-$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 164.
-$finish at simulation time 17255.00 ns
+[7795.00 ns] PASS: UART TX decoded 0x55 + stop bit
+[8135.00 ns] PASS: SPI MOSI captured 0xa55a1234
+[12375.00 ns] PASS: I2C START + byte 0xa0 + ACK + STOP verified
+[22395.00 ns] PASS: Timer0/1 IRQs + SPI + I2C + UART pins all verified.
+=== FULL GLS TEST PASSED (pad_sig=0x0002, r_gpio_out=0xcafezzzz) ===
+$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 212.
+$finish at simulation time 22395.00 ns
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 17255000 ps
-CPU Time:      0.290 seconds;       Data structure size:   2.4Mb
-Mon Dec 14 12:35:40 2026
+Time: 22395000 ps
+CPU Time:      0.250 seconds;       Data structure size:   2.4Mb
+Wed Dec 23 12:08:32 2026

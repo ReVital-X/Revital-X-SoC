@@ -1,7 +1,7 @@
 Command: /home/user1/Darshan_Verification/Tanuja/SoC_GLS/./simv_gls_full_zero -no_save +vcs+initreg+0 +BOOT_HEX=verif/gls_full/hex/t3_irq_trap_boot.hex +IMEM_HEX=verif/gls_full/hex/t3_irq_trap_imem.hex +EXP_SIG=CAFE0003 -l logs/gls_full/zero_t3_irq_trap.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 14 12:35 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 23 12:08 2026
 
 Warning-[STASKW_CO1] Cannot open file
   The file 'TS3N28HPCPA1024X32M8FBS.rom.v' could not be opened. No such file 
@@ -16,10 +16,10 @@ verif/gls/models/ts3n28hpcpa1024x32m8fbs.v, 620
   Please verify that the first argument to $readmem is a file that exists with
   proper permissions.
 
-=== FULL GLS TEST PASSED (sig=0xcafe0003) ===
-$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 164.
-$finish at simulation time 2885.00 ns
+=== FULL GLS TEST PASSED (pad_sig=0x0003, r_gpio_out=0xcafezzzz) ===
+$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 212.
+$finish at simulation time 8025.00 ns
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 2885000 ps
-CPU Time:      0.200 seconds;       Data structure size:   2.4Mb
-Mon Dec 14 12:35:41 2026
+Time: 8025000 ps
+CPU Time:      0.170 seconds;       Data structure size:   2.4Mb
+Wed Dec 23 12:08:32 2026

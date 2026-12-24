@@ -1,7 +1,7 @@
 Command: /home/user1/Darshan_Verification/Tanuja/SoC_GLS/./simv_gls_full_sdf -no_save +vcs+initreg+0 +BOOT_HEX=verif/gls_full/hex/t1_core_sram_lsu_boot.hex +IMEM_HEX=verif/gls_full/hex/t1_core_sram_lsu_imem.hex +EXP_SIG=CAFE0001 -l logs/gls_full/sdf_t1_core_sram_lsu.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 14 12:35 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Dec 23 12:08 2026
 Doing SDF annotation ...... Done
 
 Warning-[STASKW_CO1] Cannot open file
@@ -17,127 +17,10 @@ verif/gls/models/ts3n28hpcpa1024x32m8fbs.v, 620
   Please verify that the first argument to $readmem is a file that exists with
   proper permissions.
 
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2131: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[12] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2123: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[11] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2115: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[10] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2107: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[9] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2099: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[8] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2091: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[7] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2083: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[6] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2027: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] BIST_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2022: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] AWT_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2018: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] CLK_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1485: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[12] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1477: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[11] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1469: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[10] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1461: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[9] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1453: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[8] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1445: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[7] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1437: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] A_i[6] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1381: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] BIST_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1376: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] SLP_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1372: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] AWT_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1368: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( edge[x0] CLK_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2131: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[12] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2123: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[11] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2115: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[10] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2107: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[9] &&& check_nosd_nodslp_norm:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2027: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] BIST_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2022: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] AWT_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 2018: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] CLK_i &&& check_nosd_nodslp:0.00 ns, negedge SLP:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1485: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[12] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1477: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[11] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1469: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[10] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1461: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] A_i[9] &&& (~BIST_i):0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1381: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] BIST_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1376: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] SLP_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1372: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] AWT_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1368: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.dram.ram2
-    $setuphold( edge[x0] CLK_i:0.00 ns, negedge SD:0.00 ns, limits: (0.00 ns,0.18 ns) );
-
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1027: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( negedge CEB &&& (~BIST):0.66 ns, negedge SLP:0.00 ns, limits: (0.95 ns,0.00 ns) );
-
-"verif/gls/models/ts1n28hpcphvtb8192x32m4swbaso.v", 1021: Timing violation in tb_soc_gls_full.dut.corerv_i.core_i.s1.instr_mem.ram3
-    $setuphold( negedge CEB &&& (~BIST):0.66 ns, negedge SD:0.00 ns, limits: (8.30 ns,0.00 ns) );
-
-=== FULL GLS TEST PASSED (sig=0xcafe0001) ===
-$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 164.
-$finish at simulation time 1815.00 ns
+=== FULL GLS TEST PASSED (pad_sig=0x0001, r_gpio_out=0xcafezzzz) ===
+$finish called from file "verif/gls_full/tb_soc_gls_full.sv", line 212.
+$finish at simulation time 6955.00 ns
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 1815000 ps
-CPU Time:      0.400 seconds;       Data structure size:   9.8Mb
-Mon Dec 14 12:35:54 2026
+Time: 6955000 ps
+CPU Time:      0.250 seconds;       Data structure size:  10.9Mb
+Wed Dec 23 12:08:34 2026
