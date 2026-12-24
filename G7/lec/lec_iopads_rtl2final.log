@@ -1,0 +1,682 @@
+                          CONFORMAL (R)
+                   Version 20.20-s200 (01-Feb-2021) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2020. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Warning: This version is 2149 days old. You can download the latest version from http://downloads.cadence.com.
+
+// Command: tclmode
+// Command: set_screen_display -noprogress
+0
+// Command: set lec_version [regsub {(-)[A-Za-z]} $env(LEC_VERSION) ""]
+20.20200
+// Command: set wlec_analyze_dp_flowgraph true
+true
+// Command: set share_dp_analysis         false
+false
+// Command: set lec_version_required "19.10100"
+19.10100
+// Command: if {$lec_version >= $lec_version_required &&
+//              $wlec_analyze_dp_flowgraph} {
+//              set DATAPATH_SOLVER_OPTION "-flowgraph"
+//          } elseif {$share_dp_analysis} {
+//              set DATAPATH_SOLVER_OPTION "-share"
+//          } else {
+//              set DATAPATH_SOLVER_OPTION ""
+//          }
+-flowgraph
+// Command: proc is_pass {} {
+//              redirect -variable compare_result {report_verification}
+//              foreach i [split $compare_result "\n"] {
+//                  if {[regexp {Compare Results:\s+PASS} $i]} {
+//                      return true
+//                  }
+//              }
+//              return false
+//          }
+// Command: tcl_set_command_name_echo on
+// Command: usage -auto -elapse
+CPU time     : 0.06    seconds
+Elapse time  : 1       seconds
+Memory usage : 37.00   M bytes
+0
+// Command: set_verification_information fv_map_iopads_synv_db
+// Verification information is set to /home/user1/Darshan_Verification/Tanuja/SoC_GLS/fv_map_iopads_synv_db.
+// Advanced reporting is enabled and the output is written to /home/user1/Darshan_Verification/Tanuja/SoC_GLS/fv_map_iopads_synv_db
+0
+// Command: read_implementation_information fv/iopads -golden fv_map -revised iopads_synv
+// Reading implementation information from fv/iopads ...
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+     Sequential instance phase                         10120
+       Sequential optimization                            30
+        Sequential duplication                             0
+         Boundary optimization                           133
+            Synthesis equation                            16
+    Combinational loop breaker                             0
+                       Mapping                             0
+================================================================================
+// Note: Read implementation information successfully.
+0
+// Command: set_parallel_option -threads 1,4 -norelease_license
+// Number of threads is set to 1,4.
+0
+// Command: set_compare_options -threads 1,4
+Set computing threads of compare to 1,4.
+0
+// Command: set env(RC_VERSION)     "20.11-s111_1"
+20.11-s111_1
+// Command: set env(CDN_SYNTH_ROOT) "/home/install/GENUS201/tools.lnx86"
+/home/install/GENUS201/tools.lnx86
+// Command: set CDN_SYNTH_ROOT      "/home/install/GENUS201/tools.lnx86"
+/home/install/GENUS201/tools.lnx86
+// Command: set env(CW_DIR) "/home/install/GENUS201/tools.lnx86/lib/chipware"
+/home/install/GENUS201/tools.lnx86/lib/chipware
+// Command: set CW_DIR      "/home/install/GENUS201/tools.lnx86/lib/chipware"
+/home/install/GENUS201/tools.lnx86/lib/chipware
+// Command: set_undefined_cell black_box -noascend -both
+0
+// Command: add_notranslate_modules -library -both TS1N28HPCPHVTB8192X32M4SWBASO TS3N28HPCPA1024X32M8FBS
+0
+// Command: add_search_path . /home/install/GENUS201/tools.lnx86/lib/tech -library -both
+0
+// Command: read_library -liberty -both /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72vm40c_ccs.lib /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81vm40c.lib /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81vm40c.lib /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62vm40c.lib /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72v125c_ccs.lib /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81v125c.lib /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81v125c.lib /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.lib
+// Parsing file /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72vm40c_ccs.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81vm40c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81vm40c.lib ...
+// Parsing file /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62vm40c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72v125c_ccs.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81v125c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81v125c.lib ...
+// Parsing file /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:216)
+// Warning: (RTL9.21) Liberty cell with interface_timing attribute set to true was not an empty cell (occurrence:4)
+// Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:46)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:8)
+// Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:1179)
+// Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:4)
+// Note: Read Liberty library successfully
+0
+CPU time     : 16.90   seconds
+Elapse time  : 18      seconds
+Memory usage : 205.30  M bytes
+// Command: read_design -verilog95   -golden -lastmod -noelab fv/iopads/fv_map.v.gz
+// Parsing file fv/iopads/fv_map.v.gz ...
+0
+CPU time     : 17.14   seconds
+Elapse time  : 18      seconds
+Memory usage : 239.00  M bytes
+// Command: elaborate_design -golden -root {iopads}
+// Golden root module is set to 'iopads'
+// Note: (RTL9.23c) Physical cell(s) is not being merged based on current physical extraction and merge setting (occurrence:16)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:1731)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:247)
+// Warning: (HRC3.2) Component is instantiated without any specified port connections (occurrence:16)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:3185)
+// Warning: Total black box modules referenced in Golden = 11
+0
+CPU time     : 17.27   seconds
+Elapse time  : 18      seconds
+Memory usage : 234.04  M bytes
+// Command: read_design -verilog95   -revised -lastmod -noelab outputs/iopads_syn.v
+// Parsing file outputs/iopads_syn.v ...
+0
+CPU time     : 17.54   seconds
+Elapse time  : 19      seconds
+Memory usage : 265.95  M bytes
+// Command: elaborate_design -revised -root {iopads}
+// Revised root module is set to 'iopads'
+// Warning: (RTL2.5) Net is referenced without an assignment. Design verification will be based on set_undriven_signal setting (occurrence:3134)
+// Warning: (RTL2.13) Undriven pin is detected (occurrence:1582)
+// Note: (RTL9.23c) Physical cell(s) is not being merged based on current physical extraction and merge setting (occurrence:16)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:1507)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:247)
+// Warning: (HRC3.2) Component is instantiated without any specified port connections (occurrence:16)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:3134)
+// Warning: Total black box modules referenced in Revised = 11
+// Warning: There are 1582 undriven nets in Revised
+// Warning: There are 1582 undriven pins in Revised
+0
+CPU time     : 17.72   seconds
+Elapse time  : 19      seconds
+Memory usage : 262.80  M bytes
+// Command: report_design_data
+============================================
+Summary           Golden         Revised
+============================================
+Design-modules       924             908
+Library-cells      22844           21841
+============================================
+Primitives      Golden              Revised
+============================================
+INOUT               28                   28
+--------------------------------------------
+AND        *     20315                20295
+BUF        *       245                  146
+BUFIF1              84                   84
+DFF        *      5072                 5042
+INV        *     16348                15634
+NAND       *      5816                 5597
+NOR        *      6322                 6141
+OR         *      9784                 9676
+TIE0                36                   36
+TIE1                20                   20
+XNOR       *       118                  141
+XOR        *       709                  763
+------ word-level --------------------------
+BBOX                19                   19
+--------------------------------------------
+Total            64888                63594
+
+0
+// Command: report_black_box
+SYSTEM: (G R) PVDD1DGZ_H_G
+SYSTEM: (G R) PVDD1DGZ_V_G
+SYSTEM: (G R) PVDD2DGZ_H_G
+SYSTEM: (G R) PVDD2DGZ_V_G
+SYSTEM: (G R) PVDD2POC_H_G
+SYSTEM: (G R) PVSS1DGZ_H_G
+SYSTEM: (G R) PVSS1DGZ_V_G
+SYSTEM: (G R) PVSS2DGZ_H_G
+SYSTEM: (G R) PVSS2DGZ_V_G
+SYSTEM: (G R) TS1N28HPCPHVTB8192X32M4SWBASO
+SYSTEM: (G R) TS3N28HPCPA1024X32M8FBS
+0
+// Command: set_flatten_model -seq_constant
+0
+// Command: set_flatten_model -seq_constant_x_to 0
+0
+// Command: set_flatten_model -nodff_to_dlat_zero
+0
+// Command: set_flatten_model -nodff_to_dlat_feedback
+0
+// Command: set_flatten_model -hier_seq_merge
+0
+// Command: set lec_version_required "20.10100"
+20.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              check_verification_information
+//          }
+// Command: check_verification_information
+Checking Sequential constant...
+Checking Sequential merge...
+Checking Synthesis equation...
+================================================================================
+Implementation Information Check Summary: 
+--------------------------------------------------------------------------------
+Total Sequential Constants:     30
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+--------------------------------------------------------------------------------
+Total Sequential Merges:        0
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+  Merge Target:
+    Name Ambiguous:             0
+    Name not Found:             0
+--------------------------------------------------------------------------------
+Total Synthesis Equations:      16
+  Module not Found:             0
+  Equation Conflict:            0
+  Empty Equation:               0
+================================================================================
+0
+// Command: set_analyze_option -auto -report_map
+0
+// Command: set_system_mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// (F1) Created 56 wire resolution gate(s) due to multiple-driven net(s)
+// Processing Revised ...
+// Modeling Revised ...
+// (F1) Created 56 wire resolution gate(s) due to multiple-driven net(s)
+// Balanced modeling (auto) mapped 10084 out of 10114 DFF/DLATs
+// Collected 30 sequential constant(s) via setup info for Golden
+// Converted 30 DFF/DLAT(s) in (G) to ZERO/ONE
+// Removed 16 redundant Z gates
+// (F39) Added 16 output Z gates
+// (F28) Converted 28 internal output port(s) to inout port(s)
+// (F30) Ignored 28 weak device(s) due to the existence of strong device(s)
+// Removed 16 redundant Z gates
+// (F39) Added 16 output Z gates
+// (F28) Converted 1610 internal output port(s) to inout port(s)
+// (F30) Ignored 28 weak device(s) due to the existence of strong device(s)
+CPU time     : 19.91   seconds
+Elapse time  : 21      seconds
+Memory usage : 320.40  M bytes
+// Warning: Golden and Revised have different numbers of key points:
+// Golden  key points = 5207
+// Revised key points = 5177
+// Mapping key points ...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF    Z      BBOX      Total   
+--------------------------------------------------------------------------------
+Golden            56     28     5042   32     3         5161    
+--------------------------------------------------------------------------------
+Revised           56     28     5042   32     3         5161    
+================================================================================
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       30     16        46      
+================================================================================
+Revised:
+--------------------------------------------------------------------------------
+Unmapped points   BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       16        16      
+================================================================================
+CPU time     : 20.91   seconds
+Elapse time  : 22      seconds
+Memory usage : 331.02  M bytes
+// Running automatic setup...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF    Z      BBOX      Total   
+--------------------------------------------------------------------------------
+Golden            56     28     5042   32     3         5161    
+--------------------------------------------------------------------------------
+Revised           56     28     5042   32     3         5161    
+================================================================================
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       30     16        46      
+================================================================================
+Revised:
+--------------------------------------------------------------------------------
+Unmapped points   BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       16        16      
+================================================================================
+// Automatic setup finished.
+0
+CPU time     : 22.37   seconds
+Elapse time  : 24      seconds
+Memory usage : 331.55  M bytes
+// Command: report_unmapped_points -summary
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       30     16        46      
+================================================================================
+Revised:
+--------------------------------------------------------------------------------
+Unmapped points   BBOX      Total   
+--------------------------------------------------------------------------------
+Unreachable       16        16      
+================================================================================
+0
+// Command: report_unmapped_points -notmapped
+
+0 unmapped points reported
+0
+// Command: add_compared_points -all
+// 5073 compared points added to compare list
+0
+// Command: compare
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           28     5042   3         5073    
+================================================================================
+0
+CPU time     : 26.96   seconds
+Elapse time  : 29      seconds
+Memory usage : 357.05  M bytes
+// Command: report_compare_data -class nonequivalent -class abort -class notcompared
+0 Non-equivalent point(s) reported
+0 Abort point(s) reported
+0 Not-compared point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           28     5042   3         5073    
+================================================================================
+0
+// Command: report_verification -verbose
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      0
+     Tri-stated output:                                        checked
+     Revised X signals set to E:                               yes
+     Floating signals tied to Z:                               yes
+     Command "add clock" for clock-gating:                     not used
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 0
+     All primary outputs are mapped:                           yes
+     Not-mapped DFF/DLAT is detected:                          no
+     All mapped points are added as compare points:            yes
+     All compared points are compared:                         yes
+     User added black box:                                     no
+     Black box mapped with different module name:              no
+     Empty module is not black boxed:                          no
+     Command "add ignore outputs" used:                        no
+     Always false constraints detected:                        no
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+     Change gate type:                                         no
+     Change wire:                                              no
+     Primary input added by user:                              no
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+     Multiple clocks in the design:                            no
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        1
+     Duplicate module definition:                              yes *
+     Black box due to undefined cells:                         no
+     Golden design has abnormal ratio of unreachable gates:    no
+     Ratio of golden unreachable gates:                        0%
+     Revised design has abnormal ratio of unreachable gates:   no
+     Ratio of revised unreachable gates:                       0%
+     All primary input bus ordering is consistent:             yes
+     All primary output bus ordering is consistent:            yes
+     DFF/DLAT not compared due to disabled clock port(s):        0
+--------------------------------------------------------------------------------
+6. Compare Results:                                                        PASS
+     Number of EQ compare points:                              5073
+     Number of NON-EQ compare points:                          0
+     Number of Aborted compare points:                         0
+     Number of Uncompared compare points :                     0
+================================================================================
+pass
+// Command: report_statistics
+Mapping and compare statistics
+================================================================================
+                     Compare Result       Golden            Revised
+--------------------------------------------------------------------------------
+Root module name                          iopads            iopads            
+
+Primary inputs                                56                 56
+   Mapped                                     56                 56
+
+Tri-state (Z) key points                      32                 32
+   Mapped                                     32                 32
+
+Primary outputs                               28                 28
+   Mapped                                     28                 28
+      Equivalent                 28
+
+Black-box key points                          19                 19
+   Mapped                                      3                  3
+      Equivalent                  3
+   Unmapped                                   16                 16
+      Unreachable                             16                 16
+
+State key points                            5072               5042
+   Mapped                                   5042               5042
+      Equivalent               5042
+   Unmapped                                   30                  0
+      Unreachable                             30                  0
+================================================================================
+0
+// Command: if {![is_pass]} {
+//              error "// ERROR: Compare was not equivalent."
+//          }
+// Command: write_verification_information
+// Verification information is written to fv_map_iopads_synv_db.
+0
+// Command: report_verification_information
+// Generating reports on verification information at /home/user1/Darshan_Verification/Tanuja/SoC_GLS/fv_map_iopads_synv_db...
+LEC run scores:
+================================================================================
+Step                Score     Range          
+--------------------------------------------------------------------------------
+result_status       10        10             
+runtime             10        10             
+mapping             10        10             
+sequential_constant 10        10             
+sequential_merge    5         10             
+sequential_phase    10        10             
+datapath_analysis   5         10             
+combinational_loop  5         10             
+mismatch_detection  5         10             
+overall             70        90             
+================================================================================
+LEC results versus attributes:
+================================================================================
+Attribute           Total     Inconsistency  Combined Table                
+--------------------------------------------------------------------------------
+sequential_constant 80        0              sequential_constant.json      
+sequential_merge    0         0                                            
+sequential_phase    5042      0              sequential_phase.json         
+================================================================================
+The tables can be viewed directly using web interface.
+// Done with reporting verification information.
+0
+// Command: set lec_version_required "18.20330"
+18.20330
+// Command: if {$lec_version >= $lec_version_required} {
+//              report_implementation_information
+//          }
+// Command: report_implementation_information
+// Reporting implementation information...
+// Information summary:
+================================================================================
+        Information Category     Total      Used    Unused  Rejected     Abort
+--------------------------------------------------------------------------------
+   Sequential instance phase     10120     10084        36         0         0
+               Phase mapping         0         0         0         0         0
+         Sequential constant        30        30         0         0         0
+            Sequential merge         0         0         0         0         0
+      Sequential unreachable         0         0         0         0         0
+      Sequential duplication         0         0         0         0         0
+       Boundary optimization       133         0       133         0         0
+          Synthesis equation        16        16         0         0         0
+  Combinational loop breaker         0         0         0         0         0
+================================================================================
+0
+// Command: reset
+// Warning: Reset the system and deleting all design data
+// Warning: Existing golden design has been deleted
+// Warning: Existing golden library has been deleted
+// Warning: Existing revised design has been deleted
+// Warning: Existing revised library has been deleted
+0
+// Command: set_verification_information rtl_fv_map_db
+// Verification information is set to /home/user1/Darshan_Verification/Tanuja/SoC_GLS/rtl_fv_map_db.
+// Advanced reporting is enabled and the output is written to /home/user1/Darshan_Verification/Tanuja/SoC_GLS/rtl_fv_map_db
+0
+// Command: read_implementation_information fv/iopads -revised fv_map
+// Reading implementation information from fv/iopads ...
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+     Sequential instance phase                          5075
+       Sequential optimization                           728
+        Sequential duplication                             0
+         Boundary optimization                          4837
+            Synthesis equation                            16
+    Combinational loop breaker                             0
+                       Mapping                             0
+================================================================================
+// Note: Read implementation information successfully.
+0
+// Command: set_parallel_option -threads 1,4 -norelease_license
+// Number of threads is set to 1,4.
+0
+// Command: set_compare_options -threads 1,4
+// Warning: Computing threads was set to 1,4 and will be overwritten.
+Set computing threads of compare to 1,4.
+0
+// Command: set env(RC_VERSION)     "20.11-s111_1"
+20.11-s111_1
+// Command: set env(CDN_SYNTH_ROOT) "/home/install/GENUS201/tools.lnx86"
+/home/install/GENUS201/tools.lnx86
+// Command: set CDN_SYNTH_ROOT      "/home/install/GENUS201/tools.lnx86"
+/home/install/GENUS201/tools.lnx86
+// Command: set env(CW_DIR) "/home/install/GENUS201/tools.lnx86/lib/chipware"
+/home/install/GENUS201/tools.lnx86/lib/chipware
+// Command: set CW_DIR      "/home/install/GENUS201/tools.lnx86/lib/chipware"
+/home/install/GENUS201/tools.lnx86/lib/chipware
+// Command: set_undefined_cell black_box -noascend -both
+0
+// Command: add_notranslate_modules -library -both TS1N28HPCPHVTB8192X32M4SWBASO TS3N28HPCPA1024X32M8FBS
+0
+// Command: add_search_path . /home/install/GENUS201/tools.lnx86/lib/tech -library -both
+0
+// Command: read_library -liberty -both /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72vm40c_ccs.lib /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81vm40c.lib /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81vm40c.lib /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62vm40c.lib /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72v125c_ccs.lib /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81v125c.lib /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81v125c.lib /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.lib
+// Parsing file /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72vm40c_ccs.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81vm40c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81vm40c.lib ...
+// Parsing file /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62vm40c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/std_cell_lib/tcbn28hpcplusbwp30p140hvtssg0p72v125c_ccs.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/sram_lib/ts1n28hpcphvtb8192x32m4swbaso_180a_ssg0p81v125c.lib ...
+// Parsing file /home/user1/1TOPS/Darshan/rom/ts3n28hpcpa1024x32m8fbs_130a_ssg0p81v125c.lib ...
+// Parsing file /home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:216)
+// Warning: (RTL9.21) Liberty cell with interface_timing attribute set to true was not an empty cell (occurrence:4)
+// Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:46)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:8)
+// Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:1179)
+// Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:4)
+// Note: Read Liberty library successfully
+0
+CPU time     : 83.71   seconds
+Elapse time  : 87      seconds
+Memory usage : 275.63  M bytes
+// Command: set_undriven_signal 0 -golden
+0
+// Command: set lec_version_required "16.20100"
+16.20100
+// Command: if {$lec_version >= $lec_version_required} {
+//              set_naming_style genus -golden
+//          } else {
+//              set_naming_style rc -golden
+//          }
+// Command: set_naming_style genus -golden
+0
+// Command: set_naming_rule "%s\[%d\]" -instance_array -golden
+0
+// Command: set_naming_rule "%s_reg" -register -golden
+0
+// Command: set_naming_rule "%L.%s" "%L\[%d\].%s" "%s" -instance -golden
+0
+// Command: set_naming_rule "%L.%s" "%L\[%d\].%s" "%s" -variable -golden
+0
+// Command: set lec_version_required "17.10200"
+17.10200
+// Command: if {$lec_version >= $lec_version_required} {
+//              set_naming_rule -ungroup_separator {_} -golden
+//          }
+// Command: set_naming_rule -ungroup_separator _ -golden
+0
+// Command: set lec_version_required "17.20301"
+17.20301
+// Command: if {$lec_version >= $lec_version_required} {
+//              set_hdl_options -const_port_extend
+//          }
+// Command: set_hdl_options -const_port_extend
+0
+// Command: set_hdl_options -VERILOG_INCLUDE_DIR "sep:src:cwd"
+0
+// Command: delete_search_path -all -design -golden
+0
+// Command: add_search_path /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite -design -golden
+0
+// Command: read_design -enumconstraint -define SYNTHESIS -define COMMON_CELLS_ASSERTS_OFF -define SYNTHESIS  -merge bbox -golden -lastmod -noelab -sv09  /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_pkg.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_intf.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_pkg.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_lzc.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_fifo.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_onehot_to_bin.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_addr_decode_dync.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_addr_decode.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_rr_arb_tree.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_spill_register_flushable.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_spill_register.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_lite_to_apb.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/peripherals_pkg.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/addr_map_pkg.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/gpio/apb_gpio.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/timer/timer.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/timer/apb_timer.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/i2c_master_bit_ctrl.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/i2c_master_byte_ctrl.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/apb_i2c.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_clkgen.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_rx.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_tx.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_fifo.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_apb_if.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_controller.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/apb_spi_master.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/interrupt/apb_interrupt.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/io_generic_fifo.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_interrupt.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_rx.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_tx.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/apb_uart_sv.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/data_ram.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/instr_ram.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/register_file.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/csr_register_file.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/csr_unit.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/interrupt_controller.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_in1_mux.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_in2_mux.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_mul_csr_mux.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/memtoreg_mux.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/pc_mux.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/immediate_generator.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/stall_controller.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/LSU_RVX.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Control_Unit.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Pipelined_M.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Stage2.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Stage1.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Memory_Ctrl.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/CoreRV.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bridge/core2axi_lite.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bridge/corerv_axi_lite_top.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/soc_top_axi_lite_apb.sv /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/iopads.sv
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_pkg.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_intf.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/typedef.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_pkg.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_lzc.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_fifo.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/registers.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_onehot_to_bin.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_addr_decode_dync.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_addr_decode.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_rr_arb_tree.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/registers.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_spill_register_flushable.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assertions.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/registers.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/common_cells/cc_spill_register.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/axi_lite_to_apb.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/registers.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/typedef.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/assign.svh ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bus/axi_lite/peripherals_pkg.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/addr_map_pkg.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/gpio/apb_gpio.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/timer/timer.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/timer/apb_timer.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/i2c_master_bit_ctrl.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/i2c_master_byte_ctrl.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/i2c/apb_i2c.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_clkgen.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_rx.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_tx.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_fifo.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_apb_if.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/spi_master_controller.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/spi/apb_spi_master.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/interrupt/apb_interrupt.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/io_generic_fifo.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_interrupt.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_rx.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/uart_tx.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/peripherals/uart/apb_uart_sv.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/data_ram.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/instr_ram.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/register_file.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/csr_register_file.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/csr_unit.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/interrupt_controller.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_in1_mux.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_in2_mux.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/alu_mul_csr_mux.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/memtoreg_mux.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/pc_mux.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/immediate_generator.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/stall_controller.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/LSU_RVX.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Control_Unit.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Pipelined_M.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Stage2.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Stage1.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/Memory_Ctrl.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/core/rtl/CoreRV.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bridge/core2axi_lite.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/bridge/corerv_axi_lite_top.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/soc_top_axi_lite_apb.sv ...
+// Parsing file /home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/iopads.sv ...
+0
+// Command: elaborate_design -golden -root {iopads} -rootonly 
+// Error: HRC3.3: Undefined named port connection
+//  Cannot find pin u_top_cvss/VSS. No pin VSS is defined in module PVSS1DGZ_V_G
+//  (instance) on line 79 in file '/home/user1/1TOPS/kowsalya/synthesis/22-12-26/src/SoC/iopads.sv'
+//  (module) on line 23279 in file '/home/install/pdk/Standard_IO/tphn28hpcpgv18_170d/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62vm40c.lib'
+1
+CPU time     : 84.00   seconds
+Elapse time  : 88      seconds
+Memory usage : 294.95  M bytes
+// 'dofile /home/user1/Darshan_Verification/Tanuja/SoC_GLS/outputs/rtl2final_iopads.do' is aborted at line 190
+// Command: exit
